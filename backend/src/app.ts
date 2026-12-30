@@ -5,6 +5,7 @@ import { ZodTypeProvider, serializerCompiler, validatorCompiler } from "fastify-
 import messageRoutes from "./modules/chat/messages.routes.js";
 import webhookGetRoutes from "./modules/interceptor/webhookGET.js";
 import webhookPostRoutes from "./modules/interceptor/webhookPOST.js";
+import registerOpenApi from "./plugins/openApi.js";
 
 const options = {
     logger: true
@@ -22,6 +23,9 @@ export async function buildApp() {
 
     app.setValidatorCompiler(validatorCompiler)
     app.setSerializerCompiler(serializerCompiler)
+
+    // Swagger precisa ser registrado antes das rotas para capturar seus schemas.
+    registerOpenApi(app)
 
     //Registro do Postgres
     app.register(database)

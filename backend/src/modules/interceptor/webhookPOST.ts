@@ -4,6 +4,7 @@ import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { AppMeta } from "../../database/models/appMeta.entity";
 import { metaWebhookPayloadSchema, webhookParamsSchema } from "./webhook.schema";
 import { MetaWebhookService } from "./webhook.service";
+import z from "zod";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -44,8 +45,18 @@ const webhookPostRoutes: FastifyPluginAsync = async (fastify: FastifyInstance) =
     "/webhooks/meta/:appUUID",
     {
       schema: {
+        tags: ["Meta Webhooks"],
+        operationId: "receiveMetaWebhook",
+        summary: "Receber evento de webhook da Meta",
+        description:
+          "Recebe notificações da Meta, valida a assinatura HMAC SHA-256 enviada no cabeçalho `x-hub-signature-256` e responde com confirmação.",
         params: webhookParamsSchema,
         body: metaWebhookPayloadSchema,
+        response: {
+          200: z.object({ received: z.literal(true) }).describe("Evento recebido e aceito."),
+          401: z.object({ error: z.string() }).describe("Assinatura do webhook inválida."),
+          404: z.object({ error: z.string() }).describe("Aplicativo Meta não encontrado ou inativo."),
+        },
       },
     },
     async (request, reply) => {

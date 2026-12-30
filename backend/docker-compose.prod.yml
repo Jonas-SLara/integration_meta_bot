@@ -14,9 +14,8 @@ services:
     networks:
       - app-network
   backend:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: backend_meta_bot:latest
+    container_name: backend_meta_bot
     restart: unless-stopped
     env_file:
       - .env

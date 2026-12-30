@@ -1,5 +1,4 @@
 /**
- * @author
  * @apiNote Server.ts fica responsavel por apenas iniciar o servidor
  */
 

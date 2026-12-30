@@ -1,11 +1,11 @@
-import fastify, { FastifyInstance, FastifyPluginAsync } from "fastify";
-import fastifyPostgres from "@fastify/postgres";
-import { env } from "../config/env";
+import  { FastifyInstance } from "fastify";
 import fastifyPlugin from "fastify-plugin";
 import { AppDataSource } from "../database/datasource";
 import { DataSource } from "typeorm";
 
-// Estende a tipagem do fastify para reconhecer fastify.orm no Typescript. pattern Decorator
+/** 
+* @description Estende a tipagem do fastify para reconhecer fastify.orm no Typescript. pattern Decorator
+*/
 declare module 'fastify' {
     interface FastifyInstance {
         orm: DataSource;

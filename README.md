@@ -1,9 +1,10 @@
 # ChatBot Integração Meta WhatsApp 
-Projeto para fins didaticos e uso de base para configurar webhooks na meta
+Projeto para fins didáticos e uso de base para configurar webhooks na meta
 
 ## Authors
 ![Jonas.L](https://img.shields.io/badge/Jonas-000000?style=for-the-badge&logo=github&logoColor=white)
 
+![swagger](/swagger.png)
 
 **Consulte o [manual de deploy e execução](docs/deploy.md)**
 
@@ -16,7 +17,7 @@ só que com ressalvas quanto aos formatos diferentes de payloads de mensagens
 2. Nodejs (ambiente de execução) e typescript (linguagem)
 3. Docker
 4. PostgresSql (banco de dados)
-5. Swagger (documentação dos endpoints)
+5. Swagger (documentação dos endpoints)  em /docs
 6. fastify e ecossistema de plugin (bibliotecas para API REST)
 7. Zod (shema validator)
 8. jwt (criação de tokens de autenticação)
