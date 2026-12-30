@@ -28,6 +28,8 @@ só que com ressalvas quanto aos formatos diferentes de payloads de mensagens
 
 # Modelo ER simplificado da plataforma de atendimento
 
+![modelo](/er.svg)
+
 ## Responsabilidade das entidades
 
 - `Account` representa uma conta da plataforma e agrupa usuários, apps Meta e atendimentos.
