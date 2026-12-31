@@ -16,10 +16,23 @@ function registerOpenApi(app: FastifyInstance): void {
 			},
 			tags: [
 				{
+					name: "Authentication",
+					description: "Cadastro, autenticação e dados do usuário autenticado.",
+				},
+				{
 					name: "Meta Webhooks",
 					description: "Recepção e verificação de webhooks enviados pela Meta.",
 				},
 			],
+			components: {
+				securitySchemes: {
+					bearerAuth: {
+						type: "http",
+						scheme: "bearer",
+						bearerFormat: "JWT",
+					},
+				},
+			},
 		},
 		transform: jsonSchemaTransform,
 	});

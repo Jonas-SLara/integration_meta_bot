@@ -6,6 +6,10 @@ import { metaWebhookPayloadSchema, webhookParamsSchema } from "./webhook.schema"
 import { MetaWebhookService } from "./webhook.service";
 import z from "zod";
 
+/**
+ * Isso informa ao TypeScript que os objetos FastifyRequest podem ter uma propriedade chamada rawBody.
+ * São os bytes recebidos pela aplicação antes da conversão do JSON para objeto JavaScript.
+ */
 declare module "fastify" {
   interface FastifyRequest {
     rawBody?: Buffer;
@@ -17,10 +21,14 @@ const webhookPostRoutes: FastifyPluginAsync = async (fastify: FastifyInstance) =
   const routes = fastify.withTypeProvider<ZodTypeProvider>();
   const webhookService = new MetaWebhookService(fastify.orm.getRepository(AppMeta));
 
-  // Meta signs the original body bytes, so preserve them before JSON parsing.
+  //Este trecho registra uma função para atuar antes do Fastify interpretar o corpo:
+  //O corpo de uma requisição não precisa chegar todo de uma vez. O Node.js pode recebê-lo em partes, chamadas chunks.
+  //request é o Objeto da requisição atual. payload é o	Fluxo de dados contendo o corpo recebido.
   routes.addHook("preParsing", async (request, _reply, payload) => {
+
     const chunks: Buffer[] = [];
     let receivedEncodedLength = 0;
+
     const rawBodyCapture = new Transform({
       transform(chunk, encoding, callback) {
         const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, encoding);
@@ -28,15 +36,21 @@ const webhookPostRoutes: FastifyPluginAsync = async (fastify: FastifyInstance) =
         receivedEncodedLength += buffer.length;
         callback(null, buffer);
       },
+
+      //O flush é chamado quando o stream está terminando e já não há mais chunks para transformar.
+      //junta todos os pedaços em um único Buffer.
       flush(callback) {
         request.rawBody = Buffer.concat(chunks);
         callback();
       },
     });
+
     Object.defineProperty(rawBodyCapture, "receivedEncodedLength", {
       get: () => receivedEncodedLength,
     });
 
+    //O pipe direciona o conteúdo do stream original para o Transform. 
+    // O retorno informa ao Fastify qual stream ele deve consumir a partir desse ponto.
     payload.pipe(rawBodyCapture);
     return rawBodyCapture;
   });

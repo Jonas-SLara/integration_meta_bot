@@ -6,6 +6,9 @@ import messageRoutes from "./modules/chat/messages.routes.js";
 import webhookGetRoutes from "./modules/interceptor/webhookGET.js";
 import webhookPostRoutes from "./modules/interceptor/webhookPOST.js";
 import registerOpenApi from "./plugins/openApi.js";
+import authenticate from "./plugins/authenticate.js";
+import authRoutes from "./modules/accounts/routes/auth.routes.js";
+import accountRoutes from "./modules/accounts/routes/account.routes.js";
 
 const options = {
     logger: true
@@ -30,6 +33,10 @@ export async function buildApp() {
     //Registro do Postgres
     app.register(database)
 
+    // JWT e decorator app.authenticate.
+    app.register(authenticate);
+
+
     //Registro de rotas
     app.register(healthCheckDbRoute, {
         prefix: '/api'
@@ -44,6 +51,14 @@ export async function buildApp() {
     })
 
     await app.register(messageRoutes, {
+        prefix: "/api",
+    })
+
+    await app.register(authRoutes, {
+        prefix: "/api",
+    })
+
+    await app.register(accountRoutes, {
         prefix: "/api",
     })
 

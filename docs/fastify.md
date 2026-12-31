@@ -23,3 +23,16 @@ const app = fastify().withTypeProvider<ZodTypeProvider>()
 app.setValidatorCompiler(validatorCompiler)
 app.setSerializerCompiler(serializerCompiler)
 ```
+
+## arquivos .d.ts
+
+Os arquivos .d.ts são usados pelo TypeScript durante a análise e a compilação. Eles não são executados pelo Node.js como código da aplicação.
+
+Um .d.ts separado é especialmente útil quando você quer:
+- Descrever os tipos de uma biblioteca JavaScript.
+- Ampliar tipos de um pacote, como Fastify.
+- Compartilhar declarações que não precisam de implementação no arquivo.
+- Distribuir declarações de tipos junto com uma biblioteca.
+
+- decorate() cria a propriedade durante a execução.
+- declare module informa ao TypeScript como ela deve ser tipada.

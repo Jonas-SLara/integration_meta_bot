@@ -14,7 +14,9 @@ const requireEnv = (name: string)=>{
 
 export const env = {
     app: {
-        port: Number(requireEnv('APP_PORT'))
+        port: Number(requireEnv('APP_PORT')),
+        jwtSecret: String(requireEnv('JWT_SECRET')),
+        jwtExpiration: Number(requireEnv('JWT_EXPIRATION'))
     },
     database: {
         url: requireEnv('DATABASE_URL_APP')

@@ -20,7 +20,7 @@ só que com ressalvas quanto aos formatos diferentes de payloads de mensagens
 5. Swagger (documentação dos endpoints)  em /docs
 6. fastify e ecossistema de plugin (bibliotecas para API REST)
 7. Zod (shema validator)
-8. jwt (criação de tokens de autenticação)
+8. agon2 (Gerar e verificar hashes de senhas.)
 
 ## Documentação oficial da Meta
 

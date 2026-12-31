@@ -12,6 +12,7 @@ import { Account } from "./account.entity";
 export enum UserRole {
   ATTENDANT = "ATTENDANT",
   ADMIN = "ADMIN",
+  ROOT = "ROOT",
 }
 
 /**
@@ -45,9 +46,9 @@ export class User {
   updatedAt!: Date;
 
     @ManyToOne(() => Account, (account) => account.users, {
-      nullable: false,
+      nullable: true,
       onDelete: "RESTRICT",
     })
     @JoinColumn({ name: "account_id" })
-    account!: Account;
+    account!: Account | null;
 }

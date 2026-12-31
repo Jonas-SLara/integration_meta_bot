@@ -30,20 +30,23 @@ export class Account {
     @Column("boolean", { name: "verified", default: false })
     verified!: boolean
 
+    @Column("boolean", { name: "is_active", default: true })
+    isActive!: boolean
+
     @Column("date", { name: "date_verified", nullable: true })
     dateVerified!: string | null
 
     @Column("varchar", {name: "email_contact", length: 255, nullable: true,})
-    emailContact!: string
+    emailContact!: string | null
 
     @Column("varchar", {name: "phone_contact", length: 18, nullable: true,})
-    phoneContact!: string
+    phoneContact!: string | null
 
     @Column("varchar", { name: "site_contact", length: 255, nullable: true,})
-    siteContact!: string
+    siteContact!: string | null
 
     @Column("varchar", {name: "cep", length: 14, nullable: true,})
-    cep!: string
+    cep!: string | null
 
     @OneToMany(()=> AppMeta, (app)=> app.account, {
         eager: false
